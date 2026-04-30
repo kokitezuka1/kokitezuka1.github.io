@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe Lilas — 横浜・元町にある小さなカフェ</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink: #ED93B1;
+      --pink-light: #FBEAF0;
+      --pink-mid: #D4537E;
+      --pink-dark: #993556;
+      --purple: #AFA9EC;
+      --purple-light: #EEEDFE;
+      --purple-mid: #7F77DD;
+      --purple-dark: #534AB7;
+      --purple-darker: #3C3489;
+      --text: #1a1a1a;
+      --text-muted: #666;
+      --border: rgba(0,0,0,0.1);
+      --bg: #fff;
+      --bg-secondary: #fafafa;
+    }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Nav */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      border-bottom: 0.5px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--pink-mid);
+      letter-spacing: 0.05em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--pink-mid); }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+      background: linear-gradient(150deg, var(--pink-light) 0%, var(--purple-light) 100%);
+    }
+    .badge {
+      display: inline-block;
+      background: white;
+      color: var(--pink-mid);
+      font-size: 12px;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+      border: 0.5px solid var(--pink);
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--purple-darker);
+      line-height: 1.35;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--purple-dark);
+      max-width: 440px;
+      margin: 0 auto 2rem;
+      opacity: 0.85;
+    }
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--pink-mid);
+      color: white;
+      border: none;
+      padding: 11px 26px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--pink-dark); }
+    .btn-secondary {
+      background: white;
+      color: var(--purple-dark);
+      border: 0.5px solid var(--purple);
+      padding: 11px 26px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: var(--purple-light); }
+
+    /* Section */
+    .section-title {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 2.5rem 2rem 1.25rem;
+    }
+
+    /* Menu */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      padding: 0 2rem 2.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .menu-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      transition: box-shadow 0.2s;
+    }
+    .menu-card:hover { box-shadow: 0 4px 20px rgba(212,83,126,0.1); }
+    .menu-icon {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 22px;
+    }
+    .icon-pink { background: var(--pink-light); }
+    .icon-purple { background: var(--purple-light); }
+    .menu-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+    .menu-card .price { font-size: 14px; color: var(--pink-mid); font-weight: 600; margin-bottom: 6px; }
+    .menu-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+    /* Divider */
+    hr { border: none; border-top: 0.5px solid var(--border); margin: 0 2rem; }
+
+    /* Info */
+    .info-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      padding: 0 2rem 2.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .info-card {
+      background: var(--purple-light);
+      border-radius: 8px;
+      padding: 1.1rem;
+      text-align: center;
+    }
+    .info-card .label { font-size: 11px; color: var(--purple-mid); margin-bottom: 5px; }
+    .info-card .value { font-size: 15px; font-weight: 600; color: var(--purple-darker); }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      padding: 2.5rem 2rem 3rem;
+      background: var(--pink-light);
+    }
+    .cta h2 { font-size: 1.3rem; font-weight: 600; color: var(--pink-mid); margin-bottom: 0.5rem; }
+    .cta p { font-size: 13px; color: var(--pink-dark); margin-bottom: 1.5rem; opacity: 0.85; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 0.5px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem; }
+      .nav-links { gap: 14px; }
+      .hero h1 { font-size: 1.75rem; }
+      .menu-grid, .info-row { padding: 0 1rem 2rem; }
+      hr { margin: 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="logo">☕ Cafe Lilas</span>
+    <div class="nav-links">
+      <a href="#menu">メニュー</a>
+      <a href="#info">アクセス</a>
+      <a href="#contact">予約</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">横浜・元町にある小さなカフェ</div>
+    <h1>ゆったりとした時間を<br>あなたに</h1>
+    <p>こだわりのスペシャルティコーヒーと、手作りスイーツでお迎えします。日常の喧騒を忘れられる、あなただけのひとときを。</p>
+    <div class="btn-group">
+      <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">メニューを見る</button>
+      <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">席を予約する</button>
+    </div>
+  </section>
+
+  <p class="section-title" id="menu">人気メニュー</p>
+
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-icon icon-pink">☕</div>
+      <h3>ラテ</h3>
+      <div class="price">¥650</div>
+      <p>濃厚なエスプレッソと滑らかなミルクフォーム</p>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon icon-purple">🍰</div>
+      <h3>ベリータルト</h3>
+      <div class="price">¥780</div>
+      <p>季節のベリーをたっぷり使った自家製タルト</p>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon icon-pink">🌸</div>
+      <h3>桜ラテ</h3>
+      <div class="price">¥720</div>
+      <p>国産桜シロップ使用の期間限定ドリンク</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <p class="section-title" id="info">店舗情報</p>
+
+  <div class="info-row">
+    <div class="info-card">
+      <div class="label">営業時間</div>
+      <div class="value">10:00 〜 19:00</div>
+    </div>
+    <div class="info-card">
+      <div class="label">定休日</div>
+      <div class="value">毎週火曜日</div>
+    </div>
+    <div class="info-card">
+      <div class="label">場所</div>
+      <div class="value">横浜市中区元町</div>
+    </div>
+  </div>
+
+  <section class="cta" id="contact">
+    <h2>ご予約・お問い合わせ</h2>
+    <p>お席のご予約はお電話またはInstagramのDMにて承ります</p>
+    <button class="btn-primary">Instagram を開く</button>
+  </section>
+
+  <footer>
+    &copy; 2026 Cafe Lilas. All rights reserved.
+  </footer>
+
+</body>
+</html>
